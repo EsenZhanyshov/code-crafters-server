@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { User } from './entity/user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { Role } from 'src/roles/const/constants';
 
 @Injectable()
 export class UserService {
@@ -20,5 +21,23 @@ export class UserService {
     }
 
     return user;
+  }
+
+  async createAdmin(id: number): Promise<User | string> {
+    const admin = await this.usersRepository.findOne({
+      where: { id },
+    });
+
+    if (!admin) {
+      return 'Пользователь не найден.1';
+    }
+
+    if (admin.roles.includes(Role.Admin)) {
+      return 'Пользователь является админом';
+    } else {
+      admin.roles.push(Role.Admin);
+      await this.usersRepository.save(admin);
+      return admin;
+    }
   }
 }

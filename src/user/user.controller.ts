@@ -1,4 +1,4 @@
-import { Controller, Get, Param, UseGuards } from '@nestjs/common';
+import { Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
 import { UserService } from './user.service';
 import { Roles } from 'src/roles/decorators/roles.decorator';
 import { Role } from 'src/roles/const/constants';
@@ -14,5 +14,13 @@ export class UserController {
   async getUser(@Param('id') id: string) {
     const user = await this.userService.getProfile(parseInt(id));
     return user;
+  }
+
+  @UseGuards(AuthGuard('jwt'))
+  @Roles(Role.Admin)
+  @Post('admin/:id')
+  async createAdmin(@Param('id') id: string) {
+    const admin = await this.userService.createAdmin(parseInt(id));
+    return admin;
   }
 }
