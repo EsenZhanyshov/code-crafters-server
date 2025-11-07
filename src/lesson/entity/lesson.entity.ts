@@ -1,4 +1,4 @@
-import { Subject } from 'src/subject/entity/subject.entity';
+import { Topic } from 'src/topic/entity/topic.entity';
 import {
   Column,
   Entity,
@@ -12,9 +12,9 @@ export class Lesson {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ManyToOne(() => Subject)
-  @JoinColumn({ name: 'subjectID' })
-  subject: Subject;
+  @ManyToOne(() => Topic)
+  @JoinColumn({ name: 'topicID' })
+  topic: Topic;
 
   @Column()
   title: string;

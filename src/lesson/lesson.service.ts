@@ -16,9 +16,9 @@ export class LessonService {
     return lesson;
   }
 
-  async getLessons(subjectID: number): Promise<Lesson[] | string> {
+  async getLessons(topicID: number): Promise<Lesson[] | string> {
     const lessons = await this.lessonRepository.find({
-      where: { subject: { id: subjectID } },
+      where: { topic: { id: topicID } },
     });
 
     return lessons;
