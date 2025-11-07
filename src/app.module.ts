@@ -5,6 +5,7 @@ import { AuthModule } from './auth/auth.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UserModule } from './user/user.module';
 import { SubjectModule } from './subject/subject.module';
+import { LessonModule } from './lesson/lesson.module';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { SubjectModule } from './subject/subject.module';
     AuthModule,
     UserModule,
     SubjectModule,
+    LessonModule,
   ],
   controllers: [AppController],
   providers: [AppService],
