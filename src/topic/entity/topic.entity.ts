@@ -16,9 +16,9 @@ export class Topic {
   @JoinColumn({ name: 'subjectID' })
   subject: Subject;
 
-  @Column()
+  @Column({ type: 'varchar', nullable: false })
   title: string;
 
-  @Column()
+  @Column({ type: 'varchar', nullable: false })
   description: string;
 }

@@ -3,22 +3,20 @@ import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
 export class User {
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn('uuid')
   id: number;
 
-  @Column()
+  @Column({ type: 'varchar', nullable: false })
   name: string;
 
-  @Column()
+  @Column({ type: 'varchar', nullable: false })
   email: string;
 
-  @Column()
+  @Column({ type: 'varchar', nullable: false })
   phone: string;
 
-  @Column()
+  @Column({ type: 'varchar', nullable: false })
   password: string;
-
-  accessToken?: string;
 
   @Column('simple-array', { nullable: false })
   roles: Role[];

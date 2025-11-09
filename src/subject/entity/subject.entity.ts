@@ -5,9 +5,9 @@ export class Subject {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column()
+  @Column({ type: 'varchar', nullable: false })
   title: string;
 
-  @Column()
+  @Column({ type: 'varchar', nullable: false })
   description: string;
 }

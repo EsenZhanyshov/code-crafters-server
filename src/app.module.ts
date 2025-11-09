@@ -9,6 +9,9 @@ import { LessonModule } from './lesson/lesson.module';
 import { TopicController } from './topic/topic.controller';
 import { TopicService } from './topic/topic.service';
 import { TopicModule } from './topic/topic.module';
+import { VideoController } from './video/video.controller';
+import { VideoService } from './video/video.service';
+import { VideoModule } from './video/video.module';
 
 @Module({
   imports: [
@@ -27,8 +30,9 @@ import { TopicModule } from './topic/topic.module';
     SubjectModule,
     LessonModule,
     TopicModule,
+    VideoModule,
   ],
-  controllers: [AppController, TopicController],
-  providers: [AppService, TopicService],
+  controllers: [AppController, TopicController, VideoController],
+  providers: [AppService, TopicService, VideoService],
 })
 export class AppModule {}

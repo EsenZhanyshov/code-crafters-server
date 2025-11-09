@@ -1,10 +1,12 @@
 import { Topic } from 'src/topic/entity/topic.entity';
 import {
   Column,
+  CreateDateColumn,
   Entity,
   JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
+  UpdateDateColumn,
 } from 'typeorm';
 
 @Entity()
@@ -16,9 +18,24 @@ export class Lesson {
   @JoinColumn({ name: 'topicID' })
   topic: Topic;
 
-  @Column()
+  @Column({ type: 'varchar', nullable: false })
   title: string;
 
-  @Column()
+  @Column({ type: 'varchar', nullable: false })
   description: string;
+
+  @CreateDateColumn({
+    name: 'created_at',
+    type: 'timestamp',
+    default: () => 'CURRENT_TIMESTAMP',
+  })
+  createdAt: Date;
+
+  @UpdateDateColumn({
+    name: 'updated_at',
+    type: 'timestamp',
+    default: () => 'CURRENT_TIMESTAMP',
+    onUpdate: 'CURRENT_TIMESTAMP',
+  })
+  updatedAt: Date;
 }
