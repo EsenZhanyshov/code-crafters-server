@@ -20,4 +20,6 @@ export class User {
 
   @Column('simple-array', { nullable: false })
   roles: Role[];
+
+  accessToken?: string;
 }

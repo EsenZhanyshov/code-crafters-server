@@ -24,6 +24,9 @@ export class Lesson {
   @Column({ type: 'varchar', nullable: false })
   description: string;
 
+  @Column({ type: 'varchar', nullable: true })
+  video?: string;
+
   @CreateDateColumn({
     name: 'created_at',
     type: 'timestamp',

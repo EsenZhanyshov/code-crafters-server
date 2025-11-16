@@ -6,11 +6,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { UserModule } from './user/user.module';
 import { SubjectModule } from './subject/subject.module';
 import { LessonModule } from './lesson/lesson.module';
-import { TopicController } from './topic/topic.controller';
-import { TopicService } from './topic/topic.service';
 import { TopicModule } from './topic/topic.module';
-import { VideoController } from './video/video.controller';
-import { VideoService } from './video/video.service';
 import { VideoModule } from './video/video.module';
 
 @Module({
@@ -32,7 +28,7 @@ import { VideoModule } from './video/video.module';
     TopicModule,
     VideoModule,
   ],
-  controllers: [AppController, TopicController, VideoController],
-  providers: [AppService, TopicService, VideoService],
+  controllers: [AppController],
+  providers: [AppService],
 })
 export class AppModule {}
